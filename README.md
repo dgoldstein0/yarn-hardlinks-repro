@@ -14,10 +14,9 @@ whole machine end up resolving to the same content hash, Yarn needs to
 create a 65001st-or-later hardlink to that one inode, which the kernel
 refuses (`EMLINK`).
 
-This was originally noticed because `@mui/icons-material` ships ~117k small,
-largely-identical `.d.ts` files, and we installed it into enough
-workspaces that the shared store inode's link count was expected to cross the
-ext4 ceiling.
+This was originally noticed because `@mui/icons-material` ships thousands of small,
+largely-identical `.d.ts` files, and we installed it into enough workspaces &
+worktrees that the shared store inode's link count was able to cross the ext4 ceiling.
 
 ## What this repro shows
 
