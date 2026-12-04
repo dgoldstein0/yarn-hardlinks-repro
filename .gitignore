@@ -1,0 +1,3 @@
+node_modules/
+.yarn/
+vendor/fake-many-files/f*.txt
